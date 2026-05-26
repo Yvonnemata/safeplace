@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+color:white;
+padding:20px;
+}
+
+.box{
+max-width:350px;
+}
+
+button{
+padding:14px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.balloon{
+position:absolute;
+font-size:35px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh)
+}
+to{
+transform:translateY(-100px)
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="start">
+<h2>🎁 Someone sent you a surprise</h2>
+<button onclick="start()">Open Me</button>
+</div>
+
+<div id="loading" class="hidden">
+<h2>Preparing your surprise...✨</h2>
+<h1 id="count"></h1>
+</div>
+
+<div id="birthday" class="hidden">
+<h1>🎉 HAPPY BIRTHDAY 🎂</h1>
+
+<p>
+Wishing you lots of happiness, laughter,
+love, blessings, and beautiful memories today.
+May all your wishes come true ❤️
+</p>
+
+<p>Enjoy your special day 🥳</p>
+</div>
+
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+
+document.getElementById("start").classList.add("hidden");
+document.getElementById("loading").classList.remove("hidden");
+
+let num=3;
+
+let timer=setInterval(function(){
+
+document.getElementById("count").innerHTML=num;
+
+num--;
+
+if(num<0){
+
+clearInterval(timer);
+
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("birthday").classList.remove("hidden");
+
+document.getElementById("music").play();
+
+for(let i=0;i<35;i++){
+
+let b=document.createElement("div");
+
+b.innerHTML="🎈";
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=
+(Math.random()*4+3)+"s";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+},1000)
+
+}
+
+</script>
+
+</body>
+</html>
